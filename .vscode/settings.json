@@ -1,5 +1,5 @@
 {
-    "kilo-code.new.autocomplete.enableAutoTrigger": false,
+    "kilo-code.new.autocomplete.enableAutoTrigger": true,
     "kilo-code.new.autocomplete.enableSmartInlineTaskKeybinding": true,
     "files.autoSaveWhenNoErrors": true,
     "files.autoSaveWorkspaceFilesOnly": true
