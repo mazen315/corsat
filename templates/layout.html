@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%if title %}
+    <title>{{ title }}</title>
+    {%else%}
+    <title>ُEDU_TECH</title>
+    {% endif %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='main.css') }}">
+
+</head>
+
+<body class="d-flex flex-column min-vh-100 soft-scroll">
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container-fluid">
+
+            <a class="navbar-brand logo">
+                Edu_Tech
+            </a>
+
+            <div class="nav-menu mx-auto">
+                <ul class="navbar-nav flex-row gap-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link {% if title == 'Home' %}active{% endif %}"
+                            href="{{ url_for('home') }}">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {% if title == 'About' %}active{% endif %}"
+                            href="{{ url_for('about') }}">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {% if title == 'Start Learning' %}active{% endif %}" href="#">Start
+                            Learning</a>
+                    </li>
+
+                </ul>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a class="btn btn-light login-btn">
+                    Login
+                </a>
+
+                <a class="btn register-btn">
+                    Register
+                </a>
+            </div>
+
+        </div>
+    </nav>
+    {% block content %}
+    {% endblock %}
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+
+
+    <footer class="footer mt-5">
+
+
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <!-- Brand -->
+                <div class="col-lg-4">
+                    <h3 class="footer-logo">EduTech</h3>
+
+                    <p class="footer-text">
+                        Learn modern technologies with professional courses,
+                        practical projects, and a supportive learning community.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2">
+                    <h5>Quick Links</h5>
+
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Courses</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Learning -->
+                <div class="col-lg-3">
+                    <h5>Learning</h5>
+
+                    <ul class="footer-links">
+                        <li><a href="#">Python</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">Flutter</a></li>
+                        <li><a href="#">Artificial Intelligence</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-lg-3">
+                    <h5>Contact</h5>
+
+                    <ul class="footer-links">
+                        <li>Email: info@edutech.com</li>
+                        <li>Phone: +20 100 000 0000</li>
+                        <li>Cairo, Egypt</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="footer-bottom">
+                © 2025 EduTech. All Rights Reserved.
+            </div>
+
+        </div>
+
+
+    </footer>
+
+    </footer>
+</body>
+
+</html>

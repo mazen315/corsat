@@ -1,0 +1,115 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="hero-section py-0 mt-0">
+    <div class="container pt-0 mt-0 mb-5" dir="rtl">
+        <div class="row align-items-center my-5 text-center text-lg-start">
+            <div class="col-lg-6 mb-4 mb-lg-0 text-end">
+                <h1 class="display-4 fw-bold text-primary mb-3">
+                    شغف يكتب الكود، <br><span class="text-dark">ومستقبل يصنعه أنت!</span>
+                </h1>
+
+                <p class="lead text-muted lh-base fs-5">
+                    في <strong class="text-primary">EDU_TECH</strong> نحن نؤمن أن البرمجة ليست مجرد مهارة، بل هي لغة
+                    المستقبل. انضم إلينا في رحلتك لتعلم البرمجة من الصفر وحتى الاحتراف، مع مسارات تعليمية مصممة بعناية
+                    لتناسب جميع المستويات.
+                </p>
+
+                <div class="d-flex">
+                    <div class="mt-4">
+                        <a href="#learn" class="btn ms-3 btn-primary btn-lg rounded-4 px-4 shadow-sm">ابدأ رحلتك
+                            الآن</a>
+                    </div>
+                    <div class="mt-4 ms-3">
+                        <a href="{{ url_for('about') }}"
+                            class="btn btn-outline-secondary btn-lg rounded-4 px-4 shadow-sm">المزيد عنّا</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 text-center">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600"
+                    class="img-fluid rounded-4 shadow-sm" alt="Learning Programming">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-ligh">
+    <div class="container p-5">
+        <h3 class="text-center text-secondary" id='learn'>Courses</h3>
+        <div class="row">
+            {% for course in courses %}
+            <div class="col-sm-12 col-md-6 col-lg-4 p-3 d-flex align-items-stretch">
+                <a href="#course_name" class="text-decoration-none">
+                    <div class="card bg-auto text-black soft_shadow border-0 h-100 rounded-4">
+                        <div class="card-body text-center">
+                            <img src="{{url_for('static', filename=course.icon)}}" alt="" class="card-img w-25">
+                            <h4 class="card-title mb-4">
+                                {{course.name}}
+                            </h4>
+                            <p class="card-text">{{course.description}}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Lessons -->
+<section class="bg-auto">
+    <div class="container p-3">
+        <div class="row mb-5 ">
+            <div class="col">
+                <h3 class="text-uppercase text-center text-light">latest lessons</h3>
+            </div>
+        </div>
+        <div class="row">
+            {% for lesson in lessons %}
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+                <a href="#">
+                    <div class="card lesson-card h-100 soft_shadow border-0">
+
+                        <div class="image-wrapper">
+                            <img src="{{url_for('static', filename=lesson.thumbnail)}}"
+                                class="card-img-top lesson-image" alt="">
+                        </div>
+
+                        <div class="card-body">
+
+                            <span class="course-tag">
+                                {{lesson.course}}
+                            </span>
+
+                            <h5 class="card-title mt-3">
+                                <a href="#" class="lesson-link">
+                                    {{lesson.title}}
+                                </a>
+                            </h5>
+
+                            <div class="author-box">
+
+                                <img src="{{url_for('static', filename='default.png')}}" class="author-img" alt="">
+
+                                <div>
+                                    <small class="text-muted">Instructor</small>
+                                    <div class="fw-semibold">
+                                        {{lesson.author}}
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+{% endblock %}
