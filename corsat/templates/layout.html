@@ -24,8 +24,8 @@
                 Edu_Tech
             </a>
 
-            <div class="nav-menu mx-auto">
-                <ul class="navbar-nav flex-row gap-2">
+            <div class="nav-menu ">
+                <ul class="navbar-nav flex-row gap-2 ">
 
                     <li class="nav-item">
                         <a class="nav-link {% if segmant == 'Home' %}active{% endif %}"
@@ -46,10 +46,11 @@
             </div>
 
             <div class="d-flex gap-2">
-                <a class="btn btn-light login-btn" , href="{{ url_for('login') }}">
-                    Login
-                </a>
-
+                <div class="login-wrapper ">
+                    <a class="btn btn-light login-btn " , href="{{ url_for('login') }}">
+                        Login
+                    </a>
+                </div>
                 <a class="btn register-btn" href="{{ url_for('register') }}">
                     Register
                 </a>
@@ -141,9 +142,9 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-{% if messages %}
-{% for category, message in messages %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
     <script>
         Swal.fire({
             title: '{{category | title}}',
@@ -152,9 +153,9 @@
             confirmButtonText: 'OK'
         });
     </script>
-{% endfor %}
-{% endif %}
-{% endwith %}
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
 
 </body>
 

@@ -1,9 +1,10 @@
-from flask import Flask, flash, render_template,url_for,redirect
-from forms import RegistrationForm,LoginForm
+from corsat.models import User, Lesson, Course
+from flask import flash, render_template,url_for,redirect
+from corsat.forms import RegistrationForm,LoginForm
+from corsat import app, db
 
 
-app = Flask(__name__)
-app.config['SECRET_KEY'] = '1ad322ab936ef7c24497cb8286436892663d058b1983b5e5819d6cc1c75e2a60'
+
 
 
 lessons = [{
@@ -80,6 +81,8 @@ courses = [
 
 
 
+
+
 @app.route('/')
 @app.route('/home')
 def home():
@@ -110,66 +113,3 @@ def login():
 
     return render_template('login.html', title='Login', form=form)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-if __name__ == '__main__':
-    app.run(debug=True) 
