@@ -1,0 +1,117 @@
+ {%extends "layout.html"%}
+{%block content%}
+<div class="container mt-5 d-flex flex-column align-items-center">
+    <form action="" method="post" class="w-100 " style="max-width: 500px;">
+        {{form.hidden_tag()}}
+        {{ form.csrf_token }}
+        
+        <fieldset class="form-group">
+            <legend class="border-bottom pb-2 mb-4 mt-3 text-center">
+                <h2>Register</h2>
+            </legend>
+                
+            <div class="row mb-3">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    {{form.fname.label(class="form-control-label")}}
+                    {%if form.fname.errors%}
+                        {{form.fname(class="form-control rounded-pill form-control-lg is-invalid")}}
+                        <div class="invalid-feedback">
+                            {%for error in form.fname.errors%}
+                                <span>{{error}}</span>
+                            {%endfor%}
+                        </div>
+                    {%else%}
+                        {{form.fname(class="form-control border border-primary rounded-pill form-control-lg")}}
+                    {%endif%}
+                </div>
+                
+                <div class="col-md-6">
+                    {{form.lname.label(class="form-control-label")}}
+                    {%if form.lname.errors%}
+                        {{form.lname(class="form-control border border-primary rounded-pill form-control-lg is-invalid")}}
+                        <div class="invalid-feedback">
+                            {%for error in form.lname.errors%}
+                                <span>{{error}}</span>
+                            {%endfor%}
+                        </div>
+                    {%else%}
+                        {{form.lname(class="form-control border border-primary rounded-pill form-control-lg")}}
+                    {%endif%}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{form.username.label(class="form-control-label")}}
+                {%if form.username.errors%}
+                    {{form.username(class="form-control border border-primary rounded-pill form-control-lg is-invalid")}}
+                    <div class="invalid-feedback">
+                        {%for error in form.username.errors%}
+                            <span>{{error}}</span>
+                        {%endfor%}
+                    </div>
+                {%else%}
+                    {{form.username(class="form-control border border-primary rounded-pill form-control-lg")}}
+                {%endif%}
+            </div>
+
+            <div class="mb-3">
+                {{form.email.label(class="form-control-label")}}
+                {%if form.email.errors%}
+                    {{form.email(class="form-control border border-primary rounded-pill form-control-lg is-invalid")}}
+                    <div class="invalid-feedback">
+                        {%for error in form.email.errors%}
+                             <span>{{error}}</span>
+                        {%endfor%}
+                    </div>
+                {%else%}
+                    {{form.email(class="form-control border border-primary rounded-pill form-control-lg")}}
+                {%endif%}                    
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    {{form.password.label(class="form-control-label")}}
+                    {%if form.password.errors%}
+                        {{form.password(class="form-control border border-primary rounded-pill form-control-lg is-invalid")}}
+                        <div class="invalid-feedback">
+                            {%for error in form.password.errors%}
+                                <span>{{error}}</span>
+                            {%endfor%}
+                        </div>
+                    {%else%}
+                        {{form.password(class="form-control border border-primary rounded-pill form-control-lg")}}
+                    {%endif%}                   
+                </div>
+
+                <div class="col-md-6">
+                    {{form.confirm_password.label(class="form-control-label")}}
+                    {%if form.confirm_password.errors%}
+                        {{form.confirm_password(class="form-control border border-primary rounded-pill form-control-lg is-invalid")}}
+                        <div class="invalid-feedback">
+                            {%for error in form.confirm_password.errors%}
+                                <span>{{error}}</span>
+                            {%endfor%}
+                        </div>
+                    {%else%}
+                        {{form.confirm_password(class="form-control border border-primary rounded-pill form-control-lg")}}
+                    {%endif%}
+                </div>
+            </div>
+
+            <div class="d-grid gap-2 mb-4">
+                {{form.submit(class="btn btn-primary btn-lg rounded-pill")}}
+            </div>
+            
+        </fieldset>
+    </form>
+
+    <div class="text-center border-top pb-5 mb-4 w-100" style="max-width: 500px;">
+        <small class="text-muted">
+            Already have an account? <a href="{{url_for('login')}}">Log in</a>
+        </small>
+    </div>
+</div>
+{%endblock%}
+
+{%block footer%} 
+{%endblock%}

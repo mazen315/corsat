@@ -28,17 +28,17 @@
                 <ul class="navbar-nav flex-row gap-2">
 
                     <li class="nav-item">
-                        <a class="nav-link {% if title == 'Home' %}active{% endif %}"
+                        <a class="nav-link {% if segmant == 'Home' %}active{% endif %}"
                             href="{{ url_for('home') }}">Home</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link {% if title == 'About' %}active{% endif %}"
+                        <a class="nav-link {% if segmant == 'About' %}active{% endif %}"
                             href="{{ url_for('about') }}">About</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link {% if title == 'Start Learning' %}active{% endif %}" href="#">Start
+                        <a class="nav-link {% if segmant == 'Learning' %}active{% endif %}" href="#">Start
                             Learning</a>
                     </li>
 
@@ -46,11 +46,11 @@
             </div>
 
             <div class="d-flex gap-2">
-                <a class="btn btn-light login-btn">
+                <a class="btn btn-light login-btn" , href="{{ url_for('login') }}">
                     Login
                 </a>
 
-                <a class="btn register-btn">
+                <a class="btn register-btn" href="{{ url_for('register') }}">
                     Register
                 </a>
             </div>
@@ -63,13 +63,11 @@
 
 
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
 
 
+    {%block footer%}
 
-    <footer class="footer mt-5">
+    <footer class="footer  mb-0">
 
 
         <div class="container">
@@ -135,6 +133,29 @@
     </footer>
 
     </footer>
+    {%endblock%}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+    <script>
+        Swal.fire({
+            title: '{{category | title}}',
+            text: '{{ message }}',
+            icon: { 'success': 'success', 'error': 'error', 'warning': 'warning' }['{{ category }}'] || 'info',
+            confirmButtonText: 'OK'
+        });
+    </script>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
 </body>
 
 </html>

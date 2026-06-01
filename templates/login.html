@@ -1,0 +1,68 @@
+{%extends "layout.html"%}
+{%block content%}
+<div class="container mt-5 d-flex flex-column align-items-center">
+    <form action="" method="post" class="w-100" style="max-width: 420px;">
+        {{ form.hidden_tag() }}
+        {{ form.csrf_token }}
+        
+        <fieldset class="form-group">
+            <legend class="border-bottom pb-2 mb-4 mt-5 text-center">
+                <h2>Log in</h2>
+            </legend>
+                
+            <div class="mb-3 text-center text-sm-start">
+                {{ form.email.label(class="form-label font-weight-bold") }}
+                {% if form.email.errors %}
+                    {{ form.email(class="form-control rounded-pill form-control-lg is-invalid") }}
+                    <div class="invalid-feedback">
+                        {% for error in form.email.errors %}
+                          <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    {{ form.email(class="form-control border border-primary rounded-pill form-control-lg w-100") }}
+                {% endif %}                    
+            </div>
+
+            <div class="mb-3 text-center text-sm-start">
+                {{ form.password.label(class="form-label font-weight-bold") }}
+                {% if form.password.errors %}
+                    {{ form.password(class="form-control rounded-pill form-control-lg is-invalid") }}
+                    <div class="invalid-feedback">
+                        {% for error in form.password.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    {{ form.password(class="form-control border border-primary rounded-pill form-control-lg w-100") }}
+                {% endif %}                   
+            </div>
+            
+            <div class="form-check mb-4 d-flex justify-content-center justify-content-sm-start align-items-center gap-2">
+                {{ form.remember(class="form-check-input m-0") }}
+                {{ form.remember.label(class="form-check-label") }}
+            </div>
+            
+            <div class="d-grid gap-2 mb-4">
+                {{ form.submit(class="btn btn-primary btn-lg rounded-pill") }}
+            </div>
+            
+        </fieldset>
+    </form>
+
+    <div class="text-center">
+        <div class="mb-1">
+            <small class="text-muted">
+                Forgot your password? <a href="#">Reset here</a>
+            </small>
+        </div>
+        <div>
+            <small class="text-muted">
+                Don't have an account? <a href="{{ url_for('register') }}">Register here</a>
+            </small>
+        </div>
+    </div>
+</div>
+{%endblock%}
+{%block footer%} 
+   {%endblock%}
