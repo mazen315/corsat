@@ -1,0 +1,40 @@
+{%extends "layout.html"%}
+{%block content%}
+<div class="container my-5 mt-5">
+    <div class="nav-menu ">
+        <ul class="navbar-nav flex-row gap-2 ">
+
+            <li class="nav-item">
+                <a class="" href="/dashboard/profile">
+                    <button class="nav-link {% if active_tab == 'profile' %}active{% endif %}" id="nav-profile-tab"
+                        data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab"
+                        aria-controls="nav-profile" aria-selected="true">
+                        Profile
+                    </button>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                {% if current_user.email in teacher_emails %}
+                <a class="" href="/dashboard/new_lesson">
+                    <button class="nav-link {% if active_tab == 'new_lesson' %}active{% endif %}" id="nav-new_lesson-tab" data-bs-toggle="tab"
+                        data-bs-target="#nav-new_lesson" type="button" role="tab" aria-controls="nav-new_lesson"
+                        aria-selected="false">
+                        New Lesson
+                    </button>
+                </a>
+
+                {% endif %}
+
+            </li>
+
+        </ul>
+    </div>
+
+    <div class="tab-content" id="nav-tabContent">
+        {% block profile %}
+        {% endblock profile %}
+        {% block New_lesson %}{% endblock New_lesson %}
+    </div>
+</div>
+{%endblock%}
