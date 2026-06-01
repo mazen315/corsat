@@ -3,7 +3,7 @@ from tkinter import Image
 from PIL import Image
 import os
 from flask_login import login_required, login_user, logout_user, current_user
-from flask_modals import render_template_modal
+
 from corsat.models import User, Lesson, Course
 from flask import flash, render_template, request, url_for, redirect,session
 from corsat.forms import NewCourseForm, NewLessonForm, RegistrationForm, LoginForm, UpdateProfileForm
@@ -17,97 +17,42 @@ teacher_emails = [
     "sara@gmail.com",
 ]
 
-
+def get_previous_next_lesson(lesson):
+    course = lesson.course_name
+    for lsn in course.lessons:
+        if lsn.title == lesson.title:
+            index = course.lessons.index(lsn)
+            previous_lesson = course.lessons[index - 1] if index > 0 else None
+            next_lesson = (
+                course.lessons[index + 1] if index < len(course.lessons) - 1 else None
+            )
+            break
+    return previous_lesson, next_lesson
 def save_picture(
     form_picture,
+    path,
+    output_size=None,
 ):
     random_hex = secrets.token_hex(8)
     _, f_ext = os.path.splitext(form_picture.filename)
     picture_name = random_hex + f_ext
-    picture_path = os.path.join(app.root_path, "static/user_pics", picture_name)
+    picture_path = os.path.join(app.root_path, path, picture_name)
     i = Image.open(form_picture)
-    i.thumbnail((125, 125))
+    if output_size:
+        i.thumbnail(output_size)
     i.save(picture_path)
     return picture_name
 
 
-lessons = [
-    {
-        "title": "Request Library Course",
-        "course": "Python",
-        "author": "Omar",
-        "thumbnail": "lesson_thumbnail.jpg",
-    },
-    {
-        "title": "Request Library Course",
-        "course": "Python",
-        "author": "Omar",
-        "thumbnail": "lesson_thumbnail.jpg",
-    },
-    {
-        "title": "Request Library Course",
-        "course": "flask",
-        "author": "Omar",
-        "thumbnail": "lesson_thumbnail.jpg",
-    },
-    {
-        "title": "Request Library Course",
-        "course": "Python",
-        "author": "Omar",
-        "thumbnail": "lesson_thumbnail.jpg",
-    },
-    {
-        "title": "Request Library Course",
-        "course": "Python",
-        "author": "Omar",
-        "thumbnail": "lesson_thumbnail.jpg",
-    },
-    {
-        "title": "Request Library Course",
-        "course": "Python",
-        "author": "Omar",
-        "thumbnail": "lesson_thumbnail.jpg",
-    },
-]
-
-courses = [
-    {
-        "name": "Python",
-        "icon": "python.svg",
-        "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque quidem nihil dolor officiis at magni!",
-    },
-    {
-        "name": "Data Analysis",
-        "icon": "analysis.png",
-        "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque quidem nihil dolor officiis at magni!",
-    },
-    {
-        "name": "Machine Learning",
-        "icon": "machine-learning.png",
-        "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque quidem nihil dolor officiis at magni!",
-    },
-    {
-        "name": "Web Design",
-        "icon": "web.png",
-        "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque quidem nihil dolor officiis at magni!",
-    },
-    {
-        "name": "Blockchain",
-        "icon": "blockchain.png",
-        "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque quidem nihil dolor officiis at magni!",
-    },
-    {
-        "name": "Tips & Tricks",
-        "icon": "idea.png",
-        "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque quidem nihil dolor officiis at magni!",
-    },
-]
 
 
 @app.route("/")
 @app.route("/home")
 def home():
+    lessons=Lesson.query.all()
+    courses=Course.query.all()
     return render_template(
+        
         "home.html", lessons=lessons, title="Home", courses=courses, segmant="Home"
     )
 
@@ -178,7 +123,7 @@ def profile():
     profile_form = UpdateProfileForm()
     if profile_form.validate_on_submit():
         if profile_form.picture.data:
-            picture_file = save_picture(profile_form.picture.data)
+            picture_file = save_picture(profile_form.picture.data, "static/user_pics", output_size=(125, 125))
             current_user.image_file = picture_file
         current_user.username = profile_form.username.data
         current_user.email = profile_form.email.data
@@ -213,7 +158,9 @@ def new_lesson():
     elif "description" in request.form:
         form = 'new_course_form'
     
-    if form == 'new_course_form' and new_course_form.validate_on_submit():
+    if form == 'new_lesson_form' and new_lesson_form.validate_on_submit():
+        if new_lesson_form.thumbnail.data:
+            picture_file = save_picture(new_lesson_form.thumbnail.data, "static/lesson_thumbnails")
         course = new_lesson_form.course.data
         lesson = Lesson(
             title=new_lesson_form.title.data,
@@ -221,15 +168,19 @@ def new_lesson():
             slug=new_lesson_form.slug.data,
             author=current_user,
             course_name=course,
+            thumbnail=picture_file
         )
         db.session.add(lesson)
         db.session.commit()
         flash("Lesson created successfully!", "success")
         return redirect(url_for("dashboard"))
     elif form == 'new_course_form' and new_course_form.validate_on_submit():
+        if new_course_form.icon.data:
+            picture_file = save_picture(new_course_form.icon.data, "static/course_icons", output_size=(125, 125))
         course = Course(
             title=new_course_form.title.data,
             description=new_course_form.description.data,
+            icon=picture_file
         )
         db.session.add(course)
         db.session.commit()
@@ -237,7 +188,7 @@ def new_lesson():
         flash("Course created successfully!", "success")
         return redirect(url_for("dashboard"))
     modal=None if flag else 'newCourse'
-    return render_template_modal(
+    return render_template(
         "new_lesson.html",
         title="New Lesson",
         active_tab="new_lesson",
@@ -246,6 +197,15 @@ def new_lesson():
         modal=modal
     )
     
+@app.route("/<string:course>/<string:lesson_slug>") 
+def lesson(course, lesson_slug):
+    lesson = Lesson.query.filter_by(slug=lesson_slug).first_or_404()
+    if lesson:
+        previous_lesson, next_lesson = get_previous_next_lesson(lesson)
+    return render_template("lesson.html", title=lesson.title, lesson=lesson, previous_lesson=previous_lesson, next_lesson=next_lesson)
+
+
+
 
 @app.context_processor
 def inject_global_variables():

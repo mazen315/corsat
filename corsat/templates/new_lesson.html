@@ -1,155 +1,206 @@
-{%extends "dashboard.html"%}
-{%block New_lesson%}
+{% extends "dashboard.html" %}
+{% block New_lesson %}
 
+<div class="{{ 'tab-pane show active fade p-1 animate-fade-in' if active_tab == 'new_lesson' else 'tab-pane fade p-4' }}"
+    id="nav-newLesson" role="tabpanel" aria-labelledby="nav-newLesson-tab">
+    <!-- Container Card -->
+    <div class="w-100 mx-auto bg-white p-4 p-md-5 rounded-5 border border-light-subtle shadow-sm"
+        style="max-width: 1800px; backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.95);">
 
-<div class="{{'tab-pane show active fade p-3' if active_tab=='new_lesson' else 'tab-pane fade p-3'}}" id="nav-newLesson"
-    role="tabpanel" aria-labelledby="nav-newLesson-tab">
-    <form action="/dashboard/new_lesson" method="POST" enctype="multipart/form-data" class="w-100" style="max-width: 800px;">
-        {{ new_lesson_form.hidden_tag()}}
-        <legend class="border-bottom my-3">New Lesson</legend>
-        <div class="mb-3">
-            {{ new_lesson_form.course.label(class="form-label") }}
-            {% if new_lesson_form.course.errors %}
-                {{ new_lesson_form.course(class="form-select is-invalid") }}
-                <div class="invalid-feedback">
-                    {% for error in new_lesson_form.course.errors %}
+        <form action="" method="POST" enctype="multipart/form-data" class="needs-validation">
+            {{ new_lesson_form.hidden_tag() }}
+
+            <div class="mb-5">
+                <legend class="h3 fw-bold text-primary mb-1">New Lesson</legend>
+                <p class="text-muted small mb-0">Fill in the details below to publish a new lesson to your platform.</p>
+            </div>
+
+            <!-- حقل اختيار الكورس والزرار المدمج -->
+            <div class="mb-4">
+                {{ new_lesson_form.course.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                <div class="input-group input-group-custom">
+                    {% if new_lesson_form.course.errors %}
+                    {{ new_lesson_form.course(class="form-select rounded-start-4 is-invalid bg-light border-light py-2.5
+                    px-3 fs-6") }}
+                    <div class="invalid-feedback ps-2">
+                        {% for error in new_lesson_form.course.errors %}
                         <span>{{ error }}</span>
-                    {% endfor %}
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ new_lesson_form.course(class="form-select rounded-start-4 bg-light border-light py-2.5 px-3
+                    fs-6") }}
+                    {% endif %}
+                    <button type="button"
+                        class="btn btn-light border-light border-start-0 px-3 rounded-end-4 btn-primary-hover d-flex align-items-center gap-1"
+                        data-bs-toggle="modal" data-bs-target="#newCourse" title="Create a new course">
+                        <span class="fs-4 lh-1">+</span> <span class="small fw-medium d-none d-sm-inline">Course</span>
+                    </button>
                 </div>
-            {% else %}
-                {{ new_lesson_form.course(class="form-select") }}
-            {% endif %}
-        </div>
-            
-            <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#newCourse">
-                New Course?
-            </button>
-        </div>
-        <div class="mb-3">
-            {{ new_lesson_form.title.label(class="form-label") }}
-            {% if new_lesson_form.title.errors %}
-                {{ new_lesson_form.title(class="form-control is-invalid") }}
-                <div class="invalid-feedback">
+            </div>
+
+            <!-- باقي الحقول (العنوان، السلوج، المحتوى، الـ Thumbnail) -->
+            <div class="mb-4">
+                {{ new_lesson_form.title.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                {%if new_lesson_form.title.errors %}
+                {{ new_lesson_form.title(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6
+                is-invalid") }}
+                <div class="invalid-feedback ps-2">
                     {% for error in new_lesson_form.title.errors %}
-                        <span>{{ error }}</span>
+                    <span>{{ error }}</span>
                     {% endfor %}
                 </div>
-            {% else %}
-                {{ new_lesson_form.title(class="form-control") }}
-            {% endif %}
-        </div>
-        <div class="mb-3">
-            {{ new_lesson_form.slug.label(class="form-label") }}
-            {% if new_lesson_form.slug.errors %}
-                {{ new_lesson_form.slug(class="form-control is-invalid") }}
-                <div class="invalid-feedback">
+                {% else %}
+                {{ new_lesson_form.title(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6") }}
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                {{ new_lesson_form.slug.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                {%if new_lesson_form.slug.errors %}
+                {{ new_lesson_form.slug(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6
+                is-invalid") }}
+                <div class="invalid-feedback ps-2">
                     {% for error in new_lesson_form.slug.errors %}
-                        <span>{{ error }}</span>
+                    <span>{{ error }}</span>
                     {% endfor %}
                 </div>
-            {% else %}
-                {{ new_lesson_form.slug(class="form-control") }}
-            {% endif %}
-        </div>
-        <div class="mb-3">
-            {{ new_lesson_form.content.label(class="form-label") }}
-            {% if new_lesson_form.content.errors %}
-                {{ new_lesson_form.content(class="form-control is-invalid") }}
-                <div class="invalid-feedback">
-                    {% for error in new_lesson_form.content.errors %}
-                        <span>{{ error }}</span>
-                    {% endfor %}
+                {% else %}
+                {{ new_lesson_form.slug(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6",
+                placeholder="e.g., intro-to-python") }}
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                {{ new_lesson_form.content.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                <div class="soft-editor-wrapper rounded-4 overflow-hidden border border-light">
+                    {{ new_lesson_form.content(class="form-control") }}
                 </div>
-            {% else %}
-                {{ new_lesson_form.content(class="form-control") }}
-            {% endif %}
-        </div>
-        <div class="mb-3">
-            {{ new_lesson_form.thumbnail.label(class="form-label") }}
-            {% if new_lesson_form.thumbnail.errors %}
-                {{ new_lesson_form.thumbnail(class="form-control is-invalid") }}
-                <div class="invalid-feedback">
+            </div>
+
+            <div class="mb-5">
+                {{ new_lesson_form.thumbnail.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                {%if new_lesson_form.thumbnail.errors %}
+                {{ new_lesson_form.thumbnail(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6
+                is-invalid") }}
+                <div class="invalid-feedback ps-2">
                     {% for error in new_lesson_form.thumbnail.errors %}
-                        <span>{{ error }}</span>
+                    <span>{{ error }}</span>
                     {% endfor %}
                 </div>
-            {% else %}
-                {{ new_lesson_form.thumbnail(class="form-control") }}
-            {% endif %}
-        </div>
-
-
-        <div class="form-group">
-            <div class="col-12">
-                <button class="btn btn-success" type="submit">Post</button>
+                {% else %}
+                {{ new_lesson_form.thumbnail(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6") }}
+                {% endif %}
             </div>
-        </div>
-    </form>
-    {{ckeditor.load()}}
-    {{ckeditor.config(name='content')}}
-    <div class="modal fade" id="newCourse" tabindex="-1" aria-labelledby="newCourseModal" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="newCourseModal">Create New Course</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    {{modal_massages()}}
-                    <form action="" method="POST" enctype="multipart/form-data">
-                            {{ new_course_form.hidden_tag() }}
-                        <div class="mb-3">
-                            {{ new_course_form.title.label(class="form-label") }}
-                            {% if new_course_form.title.errors %}
-                                {{ new_course_form.title(class="form-control is-invalid") }}
-                                <div class="invalid-feedback">
-                                    {% for error in new_course_form.title.errors %}
-                                        <span>{{ error }}</span>
-                                    {% endfor %}
-                                </div>
-                            {% else %}
-                                {{ new_course_form.title(class="form-control") }}
-                            {% endif %}
-                        </div>
-                        <div class="mb-3">
-                            {{ new_course_form.description.label(class="form-label") }}
-                            {% if new_course_form.description.errors %}
-                                {{ new_course_form.description(class="form-control is-invalid") }}
-                                <div class="invalid-feedback">
-                                    {% for error in new_course_form.description.errors %}
-                                        <span>{{ error }}</span>
-                                    {% endfor %}
-                                </div>
-                            {% else %}
-                                {{ new_course_form.description(class="form-control") }}
-                            {% endif %}
-                        </div>
 
-                        <div class="mb-3">
-                            {{ new_course_form.icon.label(class="form-label") }}
-                            {% if new_course_form.icon.errors %}
-                                {{ new_course_form.icon(class="form-control is-invalid") }}
-                                <div class="invalid-feedback">
-                                    {% for error in new_course_form.icon.errors %}
-                                        <span>{{ error }}</span>
-                                    {% endfor %}
-                                </div>
-                            {% else %}
-                                {{ new_course_form.icon(class="form-control") }}
-                            {% endif %}
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    {{ new_course_form.submit(class="btn btn-primary") }}
-                </div>
+            <div class="pt-2">
+                <button class="btn btn-outline-primary w-100 py-3 rounded-5 fw-medium shadow-sm hover-lift"
+                    type="submit">
+                    Publish Lesson
+                </button>
             </div>
+        </form>
+    </div>
+</div> <!-- قفلنا ديف الـ tab-pane تماماً هنا -->
+
+<!-- الـ Editor بره الـ بطاقات -->
+{{ ckeditor.load() }}
+{{ ckeditor.config(name='content') }}
+
+
+<!-- 🌟 هنا نحط الـ Modal بره وفصلناه تماماً عشان الـ Backdrop يشتغل صح 🌟 -->
+<div class="modal " id="newCourse" tabindex="-1" aria-labelledby="newCourseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-5 overflow-hidden bg-white">
+            <form action="/dashboard/new_lesson" method="POST" enctype="multipart/form-data">
+                {{ new_course_form.hidden_tag() }}
+
+                <div class="modal-header border-0 p-4 pb-0 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="modal-title fw-bold text-dark fs-4" id="newCourseModalLabel">New Course</h5>
+                        <p class="text-muted small mb-0">Create a category for your lessons.</p>
+                    </div>
+                    <button type="button" class="btn-close shadow-none p-2 bg-light rounded-circle"
+                        data-bs-dismiss="modal" aria-label="Close" style="font-size: 0.8rem;"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <div class="mb-4">
+                        {{ new_course_form.title.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                        {%if new_course_form.title.errors %}
+                        {{ new_course_form.title(class="form-control rounded-4 bg-light border-light py-2.5 px-3
+                        is-invalid") }}
+                        <div class="invalid-feedback ps-2">
+                            {% for error in new_course_form.title.errors %}
+                            <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ new_course_form.title(class="form-control rounded-4 bg-light border-light py-2.5 px-3",
+                        placeholder="e.g., UI/UX Design") }}
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        {{ new_course_form.description.label(class="form-label small fw-semibold text-secondary mb-2")
+                        }}
+                        {%if new_course_form.description.errors %}
+                        {{ new_course_form.description(class="form-control rounded-4 bg-light border-light py-2.5 px-3
+                        is-invalid", rows="3", placeholder="Describe what this course covers...") }}
+                        <div class="invalid-feedback ps-2">
+                            {% for error in new_course_form.description.errors %}
+                            <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ new_course_form.description(class="form-control rounded-4 bg-light border-light py-2.5 px-3",
+                        rows="3", placeholder="Describe what this course covers...") }}
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-2">
+                        {{ new_course_form.icon.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                        {%if new_course_form.icon.errors %}
+                        {{ new_course_form.icon(class="form-control rounded-4 bg-light border-light py-2.5 px-3
+                        is-invalid") }}
+                        <div class="invalid-feedback ps-2">
+                            {% for error in new_course_form.icon.errors %}
+                            <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ new_course_form.icon(class="form-control rounded-4 bg-light border-light py-2.5 px-3") }}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="modal-footer border-0 p-4 pt-0 gap-2">
+                    <button type="button"
+                        class="btn btn-light rounded-4 text-secondary px-4 py-2.5 fw-medium flex-grow-1"
+                        data-bs-dismiss="modal" style="background: #f1f3f5;">Cancel</button>
+                    {{ new_course_form.submit(class="btn btn-dark rounded-4 px-4 py-2.5 fw-medium flex-grow-1
+                    shadow-sm") }}
+                </div>
+            </form>
         </div>
     </div>
-
 </div>
+{% if new_course_form.title.errors %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // 1. بنمسك المودال بتاعنا بالـ ID
+        var courseModalElement = document.getElementById('newCourse');
+        var myModal = new bootstrap.Modal(courseModalElement);
+        
+        // 2. بنفتحه تلقائياً أول ما الصفحة تحمل
+        myModal.show();
 
-
-
-{%endblock New_lesson%}
+        // 3. بنخلي حقل الإدخال لونه أحمر عشان يبان الـ Validation Error جواه فوراً
+        var titleField = document.querySelector("#newCourse input[name='title']");
+        if (titleField) {
+            titleField.classList.add('is-invalid');
+        }
+    });
+</script>
+{% endif %}
+{% endblock New_lesson %}

@@ -1,3 +1,5 @@
+from flask import flash
+
 from flask_login import current_user
 from flask_wtf import FlaskForm
 from wtforms import BooleanField, PasswordField, StringField, SubmitField, FileField, TextAreaField
@@ -107,3 +109,12 @@ class NewCourseForm(FlaskForm):
     description = TextAreaField("course description", validators=[DataRequired(), Length(min=10, max=260)])
     icon = FileField("course icon", validators=[DataRequired(), FileAllowed(["jpg", "png"])])
     submit = SubmitField("create")
+    def validate_title(self, title):
+        course = Course.query.filter_by(title=title.data).first()
+        if course:
+            raise ValidationError(
+                "That course title is taken. Please choose a different one."
+            )
+             
+    
+    
