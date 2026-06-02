@@ -1,0 +1,39 @@
+{% extends "lesson.html" %}
+
+{% block lesson %}
+
+<div class="lesson-header">
+
+    <span class="lesson-badge">
+        {{ lesson.course_name.title }}
+    </span>
+
+    <h1 class="lesson-title mt-3">
+        {{ lesson.title }}
+    </h1>
+
+    <div class="lesson-meta">
+
+        <img src="{{ url_for('static',
+        filename='user_pics/' + lesson.author.image_file) }}"
+        class="author-avatar">
+
+        <span>{{ lesson.author.username }}</span>
+
+        <span>•</span>
+
+        <span>
+            {{ lesson.date_posted.strftime('%Y-%m-%d') }}
+        </span>
+
+    </div>
+
+</div>
+
+<hr>
+
+<div class="lesson-content">
+    {{ lesson.content|safe }}
+</div>
+
+{% endblock lesson %}

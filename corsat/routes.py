@@ -5,8 +5,8 @@ import os
 from flask_login import login_required, login_user, logout_user, current_user
 
 from corsat.models import User, Lesson, Course
-from flask import flash, render_template, request, url_for, redirect,session
-from corsat.forms import NewCourseForm, NewLessonForm, RegistrationForm, LoginForm, UpdateProfileForm
+from flask import flash, render_template, request, url_for, redirect,session, abort
+from corsat.forms import NewCourseForm, NewLessonForm, RegistrationForm, LoginForm, UpdateProfileForm,UpdatelessonForm
 from corsat import app, db, bcrypt
 
 teacher_emails = [
@@ -43,7 +43,12 @@ def save_picture(
     i.save(picture_path)
     return picture_name
 
-
+def delete_picture(picture_name, path):
+    picture_path = os.path.join(app.root_path, path, picture_name)
+    try:
+        os.remove(picture_path)
+    except:
+        pass
 
 
 @app.route("/")
@@ -209,7 +214,7 @@ def lesson(course, lesson_slug):
     lesson = Lesson.query.filter_by(slug=lesson_slug).first_or_404()
     if lesson:
         previous_lesson, next_lesson = get_previous_next_lesson(lesson)
-    return render_template("lesson.html", title=lesson.title, lesson=lesson, previous_lesson=previous_lesson, next_lesson=next_lesson)
+    return render_template("lesson_view.html", title=lesson.title, lesson=lesson, previous_lesson=previous_lesson, next_lesson=next_lesson)
 
 @app.route("/<string:course_title>")
 def course(course_title):
@@ -218,8 +223,88 @@ def course(course_title):
 @app.route("/courses")
 def courses():
     courses = Course.query.all()
-    return render_template("courses.html", title="Courses", courses=courses)
+    return render_template("courses.html", title="Courses", segmant="Courses", courses=courses)
 
+
+
+@app.route("/start_learning")
+def start_learning():
+    lessons=Lesson.query.all()
+    courses=Course.query.all()
+    return render_template(
+        
+        "start_learning.html", lessons=lessons, title="Start Learning", courses=courses, segmant="Learning"
+    )
+
+
+
+@app.route("/dashboard/user_lessons")
+@login_required 
+def user_lessons():
+    return render_template("user_lessons.html", title="My Lessons", active_tab="user_lessons")
+
+
+
+    
+@app.route("/<string:course>/<string:lesson_slug>/update", methods=['GET','POST']) 
+def update_lesson(course, lesson_slug):
+    
+    
+    lesson = Lesson.query.filter_by(slug=lesson_slug).first_or_404()
+    if lesson:
+        previous_lesson, next_lesson = get_previous_next_lesson(lesson)
+
+    if lesson.author != current_user:
+        flash("You do not have permission to access this page.", "error")
+        abort(403)
+    form = UpdatelessonForm() 
+    if form.validate_on_submit():
+        lesson.course_name = form.course.data
+        lesson.title = form.title.data
+        lesson.slug = str(form.slug.data).replace(" ", "-")
+        lesson.content = form.content.data
+        if form.thumbnail.data:
+            delete_picture(lesson.thumbnail, "static/lesson_thumbnails")
+            new_picture = save_picture(form.thumbnail.data, "static/lesson_thumbnails")
+            lesson.thumbnail = new_picture
+        db.session.commit()
+        flash("Your lesson has been updated!", "success")
+        return redirect(
+            url_for("lesson", lesson_slug=lesson.slug, course=lesson.course_name.title)
+        )
+    elif request.method == "GET":
+        form.course.data = lesson.course_name.title
+        form.title.data = lesson.title
+        form.slug.data = lesson.slug
+        form.content.data = lesson.content
+    return render_template(
+        "update_lesson.html",
+        title="Update | " + lesson.title,
+        lesson=lesson,
+        previous_lesson=previous_lesson,
+        next_lesson=next_lesson,
+        form=form,
+    )   
+
+
+
+
+
+
+
+
+
+
+
+@app.route("/lesson/<lesson_id>/delete", methods=["POST"])
+def delete_lesson(lesson_id):
+    lesson = Lesson.query.get_or_404(lesson_id)
+    if lesson.author != current_user:
+        abort(403)
+    db.session.delete(lesson)
+    db.session.commit()
+    flash("Your lesson has been deleted!", "success")
+    return redirect(url_for("user_lessons"))
 
 
 

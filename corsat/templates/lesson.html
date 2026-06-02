@@ -1,124 +1,91 @@
 {% extends "layout.html" %}
 {% block content %}
 
-<div class="container-fluid px-2">
+<div class="container-fluid px-3">
 
-<div class="row g-4">
+    <div class="row g-4">
 
-    <!-- Main Content -->
-    <div class="col-lg-9">
+        <!-- Main Content -->
+        <div class="col-lg-9">
 
-        <div class="lesson-card">
-
-            <div class="mb-4">
-                <span class="lesson-badge">
-                    {{ lesson.course_name.title }}
-                </span>
-
-                <h1 class="lesson-title mt-3">
-                    {{ lesson.title }}
-                </h1>
-
-                <div class="lesson-meta">
-                    <img
-                        src="{{ url_for('static', filename='user_pics/' + lesson.author.image_file) }}"
-                        class="author-avatar"
-                    >
-
-                    <span>
-                        {{ lesson.author.username }}
-                    </span>
-
-                    <span>•</span>
-
-                    <span>
-                        {{ lesson.date_posted.strftime('%Y-%m-%d') }}
-                    </span>
-                </div>
+            <div class="lesson-card">
+                {% block lesson %}
+                {% endblock lesson %}
             </div>
 
-            <hr>
+            <div class="row mt-4 g-3">
 
-            <div class="lesson-content">
-                {{ lesson.content | safe }}
-            </div>
-
-        </div>
-
-        <!-- Navigation -->
-        <div class="row mt-2 mb-4  g-3">
-
-            <div class="col-6">
-                {% if previous_lesson %}
-                <a class="nav-card d-block previous-lesson-link "
-                   href="{{ url_for('lesson',
+                <div class="col-md-6">
+                    {% if previous_lesson %}
+                    <a class="nav-card d-block previous-lesson-link"
+                        href="{{ url_for('lesson',
                         lesson_slug=previous_lesson.slug,
                         course=previous_lesson.course_name.title) }}">
-                    <small class="">⬅ Previous Lesson</small>
-                    <strong>{{ previous_lesson.title }}</strong>
-                </a>
-                {% endif %}
-            </div>
 
-            <div class="col-6 text-end">
-                {% if next_lesson %}
-                <a class="nav-card d-block next-lesson-link"
-                   href="{{ url_for('lesson',
+                        <small>⬅ Previous Lesson</small>
+                        <strong>{{ previous_lesson.title }}</strong>
+
+                    </a>
+                    {% endif %}
+                </div>
+
+                <div class="col-md-6 text-md-end">
+                    {% if next_lesson %}
+                    <a class="nav-card d-block next-lesson-link"
+                        href="{{ url_for('lesson',
                         lesson_slug=next_lesson.slug,
                         course=next_lesson.course_name.title) }}">
-                    <small>Next Lesson ➡</small>
-                    <strong>{{ next_lesson.title }}</strong>
+
+                        <small>Next Lesson ➡</small>
+                        <strong>{{ next_lesson.title }}</strong>
+
+                    </a>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+
+            <div class="sidebar-card text-center">
+
+                <img src="{{ url_for('static',
+                filename='course_icons/' + lesson.course_name.icon) }}"
+                class="course-icon">
+
+                <h5 class="mt-3 mb-0">
+                    {{ lesson.course_name.title }}
+                </h5>
+
+            </div>
+
+            <div class="sidebar-card mt-4">
+
+                <h6 class="mb-3">
+                    Course Lessons
+                </h6>
+
+                {% for lsn in lesson.course_name.lessons %}
+
+                <a class="lesson-link {% if lsn.id == lesson.id %}active-lesson{% endif %}"
+                    href="{{ url_for('lesson',
+                    lesson_slug=lsn.slug,
+                    course=lsn.course_name.title) }}">
+
+                    {{ lsn.title }}
+
                 </a>
-                {% endif %}
+
+                {% endfor %}
+
             </div>
 
         </div>
 
     </div>
-
-    <!-- Sidebar -->
-    <div class="col-lg-3">
-
-        <!-- Course Card -->
-        <div class="sidebar-card text-center">
-
-            <img
-                src="{{ url_for('static',
-                filename='course_icons/' + lesson.course_name.icon) }}"
-                class="course-icon"
-            >
-
-            <h5 class="mt-3">
-                {{ lesson.course_name.title }}
-            </h5>
-
-        </div>
-
-        <!-- Lessons -->
-        <div class="sidebar-card mt-4">
-
-            <h6 class="mb-3">
-                Course Lessons
-            </h6>
-
-            {% for lsn in lesson.course_name.lessons %}
-
-            <a
-                class="lesson-link {% if lsn.id == lesson.id %}active-lesson{% endif %}"
-                href="{{ url_for('lesson',
-                lesson_slug=lsn.slug,
-                course=lsn.course_name.title) }}"
-            >
-                {{ lsn.title }}
-            </a>
-
-            {% endfor %}
-
-        </div>
-
-    </div>
-
-</div>
 
 </div>
 

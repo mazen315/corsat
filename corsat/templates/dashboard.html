@@ -27,6 +27,19 @@
                 {% endif %}
 
             </li>
+             <li class="nav-item">
+                {% if current_user.email in teacher_emails %}
+                <a class="" href="/dashboard/user_lessons">
+                    <button class="nav-link {% if active_tab == 'user_lessons' %}active{% endif %}" id="nav-user_lessons-tab" data-bs-toggle="tab"
+                        data-bs-target="#nav-user_lessons" type="button" role="tab" aria-controls="nav-user_lessons"
+                        aria-selected="false">
+                        Lessons
+                    </button>
+                </a>
+
+                {% endif %}
+
+            </li>
 
         </ul>
     </div>
@@ -35,6 +48,7 @@
         {% block profile %}
         {% endblock profile %}
         {% block New_lesson %}{% endblock New_lesson %}
+        {% block user_lessons %}{% endblock user_lessons %}
     </div>
 </div>
 {%endblock%}

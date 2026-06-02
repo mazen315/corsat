@@ -38,9 +38,19 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link {% if segmant == 'Learning' %}active{% endif %}" href="{{ url_for('courses') }}">Start
+                        {%if request.path=='/home' %}
+                        <a class="nav-link {% if segmant == 'Learning' %}active{% endif %}" href="#learn">Start
                             Learning</a>
+                        {%else%}
+                        <a class="nav-link {% if segmant == 'Learning' %}active{% endif %}" href="{{ url_for('start_learning') }}">Start
+                            Learning</a>
+                        {% endif %}
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if segmant == 'Courses' %}active{% endif %}"
+                            href="{{ url_for('courses') }}">Courses</a>
+                    </li>
+
 
                 </ul>
             </div>

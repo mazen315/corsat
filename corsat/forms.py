@@ -115,6 +115,10 @@ class NewCourseForm(FlaskForm):
             raise ValidationError(
                 "That course title is taken. Please choose a different one."
             )
-             
+
+
+class UpdatelessonForm(NewLessonForm):
+    thumbnail = FileField("Thumbnail", validators=[FileAllowed(["jpg", "png"])])
+    submit = SubmitField("Update")
     
     

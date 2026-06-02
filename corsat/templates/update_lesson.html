@@ -1,0 +1,100 @@
+{% extends "lesson.html" %}
+{% block lesson %}
+
+        <form action="" method="POST" enctype="multipart/form-data" class="needs-validation">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-5">
+                <legend class="h3 fw-bold text-primary mb-1">update Lesson</legend>
+                <p class="text-muted small mb-0">Fill in the details below to publish a new lesson to your platform.</p>
+            </div>
+
+            <!-- حقل اختيار الكورس والزرار المدمج -->
+            <div class="mb-4">
+                {{ form.course.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                <div class="input-group input-group-custom">
+                    {% if form.course.errors %}
+                    {{ form.course(class="form-select rounded-start-4 is-invalid bg-light border-light py-2.5
+                    px-3 fs-6") }}
+                    <div class="invalid-feedback ps-2">
+                        {% for error in form.course.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.course(class="form-select rounded-start-4 bg-light border-light py-2.5 px-3
+                    fs-6") }}
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- باقي الحقول (العنوان، السلوج، المحتوى، الـ Thumbnail) -->
+            <div class="mb-4">
+                {{ form.title.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                {%if form.title.errors %}
+                {{ form.title(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6
+                is-invalid") }}
+                <div class="invalid-feedback ps-2">
+                    {% for error in form.title.errors %}
+                    <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% else %}
+                {{ form.title(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6") }}
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                {{ form.slug.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                {%if form.slug.errors %}
+                {{ form.slug(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6
+                is-invalid") }}
+                <div class="invalid-feedback ps-2">
+                    {% for error in form.slug.errors %}
+                    <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% else %}
+                {{ form.slug(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6",
+                placeholder="e.g., intro-to-python") }}
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                {{ form.content.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                <div class="soft-editor-wrapper rounded-4 overflow-hidden border border-light">
+                    {{ form.content(class="form-control") }}
+                </div>
+            </div>
+
+            <div class="mb-5">
+                {{ form.thumbnail.label(class="form-label small fw-semibold text-secondary mb-2") }}
+                {%if form.thumbnail.errors %}
+                {{ form.thumbnail(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6
+                is-invalid") }}
+                <div class="invalid-feedback ps-2">
+                    {% for error in form.thumbnail.errors %}
+                    <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% else %}
+                {{ form.thumbnail(class="form-control rounded-4 bg-light border-light py-2.5 px-3 fs-6") }}
+                {% endif %}
+            </div>
+
+            <div class="pt-2">
+                <button class="btn btn-outline-primary w-100 py-3 rounded-5 fw-medium shadow-sm hover-lift"
+                    type="submit">
+                    Publish Lesson
+                </button>
+            </div>
+        </form>
+
+ <!-- قفلنا ديف الـ tab-pane تماماً هنا -->
+
+<!-- الـ Editor بره الـ بطاقات -->
+{{ ckeditor.load() }}
+{{ ckeditor.config(name='content') }}
+{%endblock lesson%}
+
+<!-- 🌟 هنا نحط الـ Modal بره وفصلناه تماماً عشان الـ Backdrop يشتغل صح 🌟 -->

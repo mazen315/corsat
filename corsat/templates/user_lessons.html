@@ -1,0 +1,105 @@
+{% extends "dashboard.html" %}
+{% block user_lessons %}
+
+<div class="tab-pane fade {% if active_tab == 'user_lessons' %}show active{% endif %}" id="nav-user_lessons"
+    role="tabpanel" aria-labelledby="nav-user_lessons-tab">
+
+    <section class="bg-auto mb-5">
+        <div class="container ">
+            <div class="row mb-5 mt-5"> ">
+                <div class="col">
+                    <h3 class="text-uppercase text-center text-secondary">course lessons</h3>
+                </div>
+            </div>
+            <div class="row">
+                {% for lesson in current_user.lessons %}
+                <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+                    <a href="{{ url_for('lesson', course=lesson.course_name.title, lesson_slug=lesson.slug) }}">
+                        <div class="card soft_shadow border-0 w-100 rounded-4">
+
+                            <div class="image-wrapper">
+                                <img src="{{url_for('static', filename='lesson_thumbnails/' + lesson.thumbnail)}}"
+                                    class="card-img-top lesson-image" alt="">
+                            </div>
+
+                            <div class="card-body">
+
+                                {% set colors =
+                                ['#1557ff','#7c3aed','#059669','#dc2626','#ea580c','#0891b2','#db2777','#65a30d'] %}
+                                {% set color = colors[lesson.course_id % colors|length] %}
+                                <span class="course-tags" style="--tag-color: {{ color }}; --tag-bg: {{ color }};">
+                                    📚__{{ lesson.course_name.title }}
+                                </span>
+
+
+
+                                <h5 class="card-title mt-3">
+                                    <a href="{{ url_for('lesson', course=lesson.course_name.title, lesson_slug=lesson.slug) }}"
+                                        class="lesson-link">
+                                        {{lesson.title}}
+                                    </a>
+                                </h5>
+                                <div class="d-flex justify-content-between align-items-center w-100 mb-3">
+                                    <small class="text-muted">{{lesson.date_posted.strftime('%b %d, %Y')}}</small>
+                                    <div class=" header-actions d-flex w-50 gap-2">
+                                        <a href="{{ url_for('update_lesson', course=lesson.course_name.title, lesson_slug=lesson.slug) }}"
+                                            class="btn btn-outline-primary w-50 btn-sm rounded-pill px-3">Edit</a>
+                                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                                            data-bs-toggle="modal" data-bs-target="#deleteModal">Delete</button>
+
+
+                                    </div>
+                                </div>
+
+                                <div class="author-box">
+
+                                    <img src="{{ url_for('static', filename='user_pics/' + lesson.author.image_file) }}"
+                                        class="author-img" alt="">
+                                    <div>
+                                        <small class="text-muted">Instructor</small>
+                                        <div class="fw-semibold">
+                                            {{lesson.author.fname}} {{lesson.author.lname}}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </a>
+                </div>
+                
+            <!-- Delete Modal -->
+             
+                <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="deleteModalLabel">Delete Lesson?</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            Are you sure you want to delete the lesson. This cannot be undone!
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <form action="{{ url_for('delete_lesson', lesson_id = lesson.id)}}" method="POST">
+                                <input type="submit" class="btn btn-danger" value="Delete">
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+{%endblock user_lessons %}
