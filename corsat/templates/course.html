@@ -1,0 +1,91 @@
+
+{%extends "layout.html"%}
+
+{% block content %}
+<div class="course-header m-3 mt-0 mb-0 d-flex soft_shadow shadow flex-column flex-lg-row align-items-center gap-4">
+
+    <div class="course-info">
+
+        <div class="course-tags ",style="--tag-color: {{ color }}; --tag-bg: {{ color }};">
+            📚 {{course.title}}
+        </div>
+
+        <h1 class="course-title mb-4">
+            {{course.title}}
+        </h1>
+
+        <p class="course-description px-5 pt-3 mt-3 rounded-4 ">
+            {{course.description}}
+        </p>
+
+    </div>
+
+    <div class="course-image-box soft_shadow rounded-4">
+        <img src="{{url_for('static', filename='course_icons/' + course.icon)}}" alt="" class="course-image">
+    </div>
+
+</div>
+
+
+<section class="bg-auto mb-5">
+    <div class="container ">
+        <div class="row mb-5 mt-5"> ">
+            <div class="col">
+                <h3 class="text-uppercase text-center text-secondary">course lessons</h3>
+            </div>
+        </div>
+        <div class="row">
+            {% for lesson in course.lessons %}
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+                <a href="{{ url_for('lesson', course=lesson.course_name.title, lesson_slug=lesson.slug) }}">
+                    <div class="card soft_shadow border-0 w-100 rounded-4">
+
+                        <div class="image-wrapper">
+                            <img src="{{url_for('static', filename='lesson_thumbnails/' + lesson.thumbnail)}}"
+                                class="card-img-top lesson-image" alt="">
+                        </div>
+
+                        <div class="card-body">
+
+                            {% set colors = ['#1557ff','#7c3aed','#059669','#dc2626','#ea580c','#0891b2','#db2777','#65a30d'] %}
+                            {% set color = colors[course.id % colors|length] %}
+                            <span class="course-tags" style="--tag-color: {{ color }}; --tag-bg: {{ color }};">
+                                📚__{{ lesson.course_name.title }}
+                            </span>
+
+                
+
+                            <h5 class="card-title mt-3">
+                                <a href="{{ url_for('lesson', course=lesson.course_name.title, lesson_slug=lesson.slug) }}"
+                                    class="lesson-link">
+                                    {{lesson.title}}
+                                </a>
+                            </h5>
+                            <small class="text-muted">{{lesson.date_posted.strftime('%b %d, %Y')}}</small>
+
+                            <div class="author-box">
+
+                                <img src="{{ url_for('static', filename='user_pics/' + lesson.author.image_file) }}"
+                                    class="author-img" alt="">
+                                <div>
+                                    <small class="text-muted">Instructor</small>
+                                    <div class="fw-semibold">
+                                        {{lesson.author.fname}} {{lesson.author.lname}}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

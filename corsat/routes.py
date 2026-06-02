@@ -149,6 +149,9 @@ def profile():
 @app.route("/dashboard/new_lesson", methods=["GET", "POST"])
 @login_required
 def new_lesson():
+    if current_user.email not in teacher_emails:
+        flash("You do not have permission to access this page.", "error")
+        return redirect(url_for("home"))
     new_lesson_form = NewLessonForm()
     new_course_form = NewCourseForm()
     form = ''
@@ -161,11 +164,13 @@ def new_lesson():
     if form == 'new_lesson_form' and new_lesson_form.validate_on_submit():
         if new_lesson_form.thumbnail.data:
             picture_file = save_picture(new_lesson_form.thumbnail.data, "static/lesson_thumbnails")
+
+        lesson_slug = str(new_lesson_form.slug.data).replace(" ", "-").lower()
         course = new_lesson_form.course.data
         lesson = Lesson(
             title=new_lesson_form.title.data,
             content=new_lesson_form.content.data,
-            slug=new_lesson_form.slug.data,
+            slug=lesson_slug,
             author=current_user,
             course_name=course,
             thumbnail=picture_file
@@ -177,8 +182,10 @@ def new_lesson():
     elif form == 'new_course_form' and new_course_form.validate_on_submit():
         if new_course_form.icon.data:
             picture_file = save_picture(new_course_form.icon.data, "static/course_icons", output_size=(125, 125))
+
+        course_title = str(new_course_form.title.data).replace(" ", "-").lower()
         course = Course(
-            title=new_course_form.title.data,
+            title=course_title,
             description=new_course_form.description.data,
             icon=picture_file
         )
@@ -203,6 +210,25 @@ def lesson(course, lesson_slug):
     if lesson:
         previous_lesson, next_lesson = get_previous_next_lesson(lesson)
     return render_template("lesson.html", title=lesson.title, lesson=lesson, previous_lesson=previous_lesson, next_lesson=next_lesson)
+
+@app.route("/<string:course_title>")
+def course(course_title):
+    course = Course.query.filter_by(title=course_title).first_or_404()
+    return render_template("course.html", title=course.title, course=course)
+@app.route("/courses")
+def courses():
+    courses = Course.query.all()
+    return render_template("courses.html", title="Courses", courses=courses)
+
+
+
+
+
+
+
+
+
+
 
 
 

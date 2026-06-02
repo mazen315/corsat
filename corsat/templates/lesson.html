@@ -46,15 +46,15 @@
         </div>
 
         <!-- Navigation -->
-        <div class="row mt-5 g-3">
+        <div class="row mt-2 mb-4  g-3">
 
             <div class="col-6">
                 {% if previous_lesson %}
-                <a class="nav-card d-block"
+                <a class="nav-card d-block previous-lesson-link "
                    href="{{ url_for('lesson',
                         lesson_slug=previous_lesson.slug,
                         course=previous_lesson.course_name.title) }}">
-                    <small>⬅ Previous Lesson</small>
+                    <small class="">⬅ Previous Lesson</small>
                     <strong>{{ previous_lesson.title }}</strong>
                 </a>
                 {% endif %}
@@ -62,7 +62,7 @@
 
             <div class="col-6 text-end">
                 {% if next_lesson %}
-                <a class="nav-card d-block"
+                <a class="nav-card d-block next-lesson-link"
                    href="{{ url_for('lesson',
                         lesson_slug=next_lesson.slug,
                         course=next_lesson.course_name.title) }}">
